@@ -2,7 +2,12 @@ babel==2.18.0
 backrefs==6.2
 certifi==2026.2.25
 charset-normalizer==3.4.6
-click==8.3.1
+# Pinned to 8.1.x: click >= 8.2 changed how flag_value option defaults are resolved,
+# which silently turns off livereload for `mkdocs serve` (no "Watching paths for changes"
+# line in the log, edits no longer trigger a rebuild). CI only runs build/gh-deploy, so it
+# is unaffected, but local development needs this pin. Keep this comment ASCII-only:
+# pip on Windows decodes requirements.txt with the locale codec (GBK) and fails on UTF-8.
+click==8.1.8
 colorama==0.4.6
 ghp-import==2.1.0
 idna==3.11
