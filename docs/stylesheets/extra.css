@@ -93,3 +93,104 @@
 .md-typeset :is(h1, h2, h3, h4, h5, h6) code {
   font-size: .85em;
 }
+
+/* ------------------------------------------------------------------
+   FOIL 悬停演示（第 32 课）
+   ------------------------------------------------------------------
+   把鼠标移到表格里 F / O / I / L 的任意一行，
+   上方算式里被相乘的那两项会同时着色。
+
+   实现依赖 CSS :has()：
+     Chrome 105+ / Safari 15.4+ / Firefox 121+
+   不支持 :has() 的浏览器只会看到静态表格，不影响阅读。
+
+   配色沿用上面的步骤色，保持全站一致：
+     F 蓝 #c0d8ff   O 紫 #ded4ff
+     I 绿 #b3e0c0   L 橙 #ffe0a3
+   ------------------------------------------------------------------ */
+
+.foil-expr {
+  font-size: 1.4rem;
+  text-align: center;
+  margin: .8em 0 1.2em;
+  border: 0;
+  background: none;
+  /* .md-typeset table:not([class]) 的默认样式会加边框和斑马纹，
+     .foil-expr 有 class 所以不受影响；这里只做保险 */
+  display: block;
+  width: auto;
+}
+
+.foil-expr td {
+  border: 0;
+}
+
+/* 每个"项"的公共样式：圆角 + 过渡，悬停时背景平滑出现 */
+.foil-term {
+  border-radius: 4px;
+  padding: .04em .3em;
+  transition: background-color 120ms ease;
+}
+
+/* 运算符（+ − ( ) ·）不加内边距，免得算式被撑宽 */
+.foil-plus,
+.foil-minus,
+.foil-op,
+.foil-paren {
+  padding: 0;
+}
+
+/* 项右上角的小序号，对应表格里的 ①②③④ */
+.foil-idx {
+  font-size: .55em;
+  vertical-align: super;
+  opacity: .55;
+  margin-left: .05em;
+}
+
+/* 第一列（字母）常驻底色，让 F/O/I/L 一眼能对上颜色 */
+.foil-row-f,
+.foil-row-o,
+.foil-row-i,
+.foil-row-l {
+  border-radius: 4px;
+  padding: .02em .35em;
+  color: #1f2328;
+}
+
+.foil-row-f { background-color: #c0d8ff; }
+.foil-row-o { background-color: #ded4ff; }
+.foil-row-i { background-color: #b3e0c0; }
+.foil-row-l { background-color: #ffe0a3; }
+
+/* 悬停行整行轻微高亮，深浅色模式都适配（只作用于 FOIL 表） */
+#foil-map tbody tr:hover {
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+/* 表格行悬停 = 上方算式对应两项着色（仅作用于 32 课那张 FOIL 表）：
+   tr:nth-child(1) 是 F 行，依次 2/3/4 —— 与表格顺序绑定。
+   没有 :has() 的浏览器只是看不到这层联动，不影响阅读。 */
+.md-typeset:has(#foil-map tbody tr:nth-child(1):hover) .foil-a1,
+.md-typeset:has(#foil-map tbody tr:nth-child(1):hover) .foil-b1 {
+  background-color: #c0d8ff;
+  color: #1f2328;
+}
+
+.md-typeset:has(#foil-map tbody tr:nth-child(2):hover) .foil-a1,
+.md-typeset:has(#foil-map tbody tr:nth-child(2):hover) .foil-b2 {
+  background-color: #ded4ff;
+  color: #1f2328;
+}
+
+.md-typeset:has(#foil-map tbody tr:nth-child(3):hover) .foil-a2,
+.md-typeset:has(#foil-map tbody tr:nth-child(3):hover) .foil-b1 {
+  background-color: #b3e0c0;
+  color: #1f2328;
+}
+
+.md-typeset:has(#foil-map tbody tr:nth-child(4):hover) .foil-a2,
+.md-typeset:has(#foil-map tbody tr:nth-child(4):hover) .foil-b2 {
+  background-color: #ffe0a3;
+  color: #1f2328;
+}
