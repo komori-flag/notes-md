@@ -194,3 +194,34 @@
   background-color: #ffe0a3;
   color: #1f2328;
 }
+
+/* ------------------------------------------------------------------
+   坐标平面示意图（第 38 课）
+   ------------------------------------------------------------------
+   用内联 SVG 画，不依赖任何插件或图片文件：
+     - 线条和文字一律用 currentColor，自动跟随亮/暗主题
+     - 网格用极低的 stroke-opacity，不抢主线
+     - .coord-accent 标记"这个方程本身"：直线、点和标签
+   ------------------------------------------------------------------ */
+
+.coord-fig {
+  margin: 1.2em auto 1.6em;
+  max-width: 380px;
+  text-align: center;
+}
+
+.coord-fig svg {
+  width: 100%;
+  height: auto;
+  color: var(--md-default-fg-color);      /* 亮/暗主题自动切换 */
+}
+
+.coord-fig .coord-accent {
+  color: var(--md-primary-fg-color);
+}
+
+.coord-fig figcaption {
+  margin-top: .4em;
+  font-size: .74rem;
+  color: var(--md-default-fg-color--light);
+}
