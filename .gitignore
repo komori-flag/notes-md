@@ -109,5 +109,8 @@ site/
 
 .venv/
 
+# 本地 KaTeX 渲染校验（npm 临时目录）
+.katexcheck/
+
 # IDE
 .idea/
