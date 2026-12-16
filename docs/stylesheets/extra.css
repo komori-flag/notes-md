@@ -12,6 +12,19 @@
   background-color: rgba(255, 255, 255, 0.05);  /* 暗色主题背景 */
 }
 
+/* 提示框 / 折叠块里的块级公式：取消 Material 的左右负边距
+   ------------------------------------------------------------------
+   Material 对正文里的公式写了  div.arithmatex { margin: 0 -.8rem }，
+   让公式底色的左右边缘和正文对齐。但放进 admonition 或 details 里时，
+   那个 -0.8rem 会把公式条顶到框的边框外面，压住橙色边框，
+   看起来像提示框被公式切成了好几段。
+   这里在提示框内部把负边距归零。 */
+.md-typeset .admonition div.arithmatex,
+.md-typeset details div.arithmatex {
+  margin-left: 0;
+  margin-right: 0;
+}
+
 /* 暗色主题：\colorbox 的文字改深色
    KaTeX 把 \colorbox 拆成「背景层」和「文字层」两个兄弟元素：
      <span class="vlist">
