@@ -86,6 +86,7 @@ nav:
   - 主页: index.md
   - 数学:
     - 1.主页（数学概论）: StudyNotes/Math/index.md
+    - 给零基础读者的学习建议: StudyNotes/Math/零基础学习建议.md
     - 2.小数字的加法与减法: StudyNotes/Math/2-小数字的加法与减法.md
     - 3.小数字的乘法与除法: StudyNotes/Math/3-小数字的乘法与除法.md
     - 4.理解分数、假分数和带分数: StudyNotes/Math/4-理解分数、假分数和带分数.md
@@ -129,6 +130,7 @@ nav:
     - 43.二元一次方程组：图像、代入与消元: StudyNotes/Math/43-二元一次方程组：图像、代入与消元.md
     - 44.绝对值：定义、计算与图像: StudyNotes/Math/44-绝对值：定义、计算与图像.md
     - 45.数的分类：实数与虚数、有理与无理: StudyNotes/Math/45-数的分类：实数与虚数、有理与无理.md
+    - 46.几何学导论：古希腊与毕达哥拉斯学派: StudyNotes/Math/46-几何学导论：古希腊与毕达哥拉斯学派.md
   - 乐理:
     - 主页（乐理概论）: StudyNotes/Music/index.md
     - 0.序: StudyNotes/Music/0-序.md
