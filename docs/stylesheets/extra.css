@@ -238,3 +238,32 @@
   font-size: .74rem;
   color: var(--md-default-fg-color--light);
 }
+
+/* ------------------------------------------------------------------
+   几何示意图（第 47 课起）
+   ------------------------------------------------------------------
+   与坐标图同一套约定：currentColor 跟随主题，.geo-accent 表示
+   "本图要强调的线/角"，辅助线用 dashed。
+   ------------------------------------------------------------------ */
+
+.geo-fig {
+  margin: 1.2em auto 1.6em;
+  max-width: 420px;
+  text-align: center;
+}
+
+.geo-fig svg {
+  width: 100%;
+  height: auto;
+  color: var(--md-default-fg-color);
+}
+
+.geo-fig .geo-accent {
+  color: var(--md-primary-fg-color);
+}
+
+.geo-fig figcaption {
+  margin-top: .4em;
+  font-size: .74rem;
+  color: var(--md-default-fg-color--light);
+}
